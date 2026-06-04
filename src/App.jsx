@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import Search from "./components/Search"
+import Spinner from "./components/Spinner"
 
 const API_BASE_URL = 'https://api.themoviedb.org/3'
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY
@@ -57,10 +58,10 @@ const App = () => {
             <Search searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
           </header>
           <section className="all-movies">
-            <h2>All Movies</h2>
+            <h2 className="mt-10">All Movies</h2>
             {
               isLoading
-                ? <p className="text-white">Loading...</p>
+                ? <Spinner />
                 : errorMessage
                   ? <p className="text-red-500">{errorMessage}</p>
                   : <ul>
